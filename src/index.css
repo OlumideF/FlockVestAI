@@ -6,6 +6,133 @@
   padding: 0;
 }
 
+/* ── Livestock Theme Design Tokens ─────────────────────────────────────────── */
+:root {
+  --brand-50:  #f0fdf4;
+  --brand-100: #dcfce7;
+  --brand-600: #16a34a;
+  --brand-700: #15803d;
+
+  --amber-50:  #fffbeb;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+
+  --earth-50:  #faf7f4;
+  --earth-100: #f5f0e8;
+
+  /* Safe area insets (notched phones, tablets) */
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sat: env(safe-area-inset-top, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────────── */
 body {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--earth-50);
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+  /* Prevent bounce-scroll rubber-banding on iOS */
+  overscroll-behavior: none;
+}
+
+/* ── Prevent iOS input font-size zoom (inputs < 16px zoom the whole page) ──── */
+input, select, textarea {
+  font-size: 16px !important;
+}
+/* But keep our own visual size for larger screens */
+@media (min-width: 640px) {
+  input, select, textarea {
+    font-size: inherit !important;
+  }
+}
+
+/* ── Minimum touch target size (WCAG 2.5.5) ────────────────────────────────── */
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Custom range slider — lush green ──────────────────────────────────────── */
+input[type="range"] {
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #e5e7eb;
+  outline: none;
+  /* enlarge hit area on touch devices */
+  padding: 8px 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+  cursor: pointer;
+}
+input[type="range"].accent-green-600::-webkit-slider-thumb { background: #16a34a; }
+input[type="range"].accent-green-600::-moz-range-thumb     { background: #16a34a; }
+input[type="range"].accent-red-500::-webkit-slider-thumb   { background: #ef4444; }
+input[type="range"].accent-red-500::-moz-range-thumb       { background: #ef4444; }
+input[type="range"].accent-green-600 { accent-color: #16a34a; }
+input[type="range"].accent-red-500   { accent-color: #ef4444; }
+
+/* ── Dark mode ──────────────────────────────────────────────────────────────── */
+.dark body {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+/* ── Smooth scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+.dark ::-webkit-scrollbar-thumb { background: #374151; }
+
+/* ── Prose table style (AI chat markdown tables) ────────────────────────────── */
+.prose table { font-size: 0.82rem; border-collapse: collapse; width: 100%; }
+.prose th { background: #f0fdf4; color: #15803d; font-weight: 600; text-align: left; padding: 6px 10px; border: 1px solid #bbf7d0; }
+.prose td { padding: 5px 10px; border: 1px solid #e5e7eb; }
+.dark .prose th { background: #14532d; color: #86efac; border-color: #166534; }
+.dark .prose td { border-color: #374151; }
+
+/* ── Chat height utilities ───────────────────────────────────────────────────── */
+/* Use 100dvh (dynamic viewport height) so chat doesn't get cut by mobile browser chrome */
+.h-chat {
+  height: calc(100dvh - 9rem);
+}
+@supports not (height: 100dvh) {
+  .h-chat {
+    height: calc(100vh - 9rem);
+  }
+}
+/* Shorter on very small screens where the header is taller */
+@media (max-width: 380px) {
+  .h-chat {
+    height: calc(100dvh - 10.5rem);
+  }
+}
+
+/* ── Safe-area padding helpers ───────────────────────────────────────────────── */
+.pb-safe { padding-bottom: max(0.75rem, var(--sab)); }
+.px-safe {
+  padding-left:  max(1rem, var(--sal));
+  padding-right: max(1rem, var(--sar));
 }

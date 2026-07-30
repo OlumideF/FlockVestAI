@@ -117,7 +117,7 @@ export default function ProfilePage() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="max-w-3xl mx-auto space-y-8"
+      className="space-y-6 sm:space-y-8"
     >
       {/* Profile Card */}
       <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">

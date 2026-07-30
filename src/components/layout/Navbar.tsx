@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
-import { BarChart2, MessageSquare, Trophy, Bird, Sun, Moon, Menu, X, User, ChevronDown, LogOut, Settings, ShieldCheck } from 'lucide-react'
+import { BarChart2, MessageSquare, Trophy, Sun, Moon, Menu, X, User, ChevronDown, LogOut, Settings, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import toast from 'react-hot-toast'
 
@@ -36,7 +36,6 @@ export default function Navbar() {
   const [dropOpen, setDropOpen] = useState(false)
   const dropRef = useRef<HTMLDivElement>(null)
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (dropRef.current && !dropRef.current.contains(e.target as Node)) {
@@ -59,33 +58,48 @@ export default function Navbar() {
     : user?.email?.[0]?.toUpperCase() ?? 'U'
 
   return (
-    <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 shadow-sm sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <header className="bg-white dark:bg-gray-900 border-b-2 border-green-100 dark:border-green-900/40 shadow-sm sticky top-0 z-50 px-safe">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+
         {/* Brand */}
-        <Link to={user ? '/simulator' : '/'} className="flex items-center gap-2 shrink-0">
-          <Bird className="text-green-600" size={28} />
-          <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">
-            FlockVest<span className="text-green-600">AI</span>
-          </span>
+        <Link to={user ? '/simulator' : '/'} className="flex items-center gap-2 sm:gap-2.5 shrink-0 group min-w-0">
+          {/* Livestock brand mark */}
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow shrink-0">
+            <svg viewBox="0 0 20 20" fill="none" className="w-5 h-5 text-white" aria-hidden="true">
+              {/* Simple stylised chicken / bird silhouette */}
+              <circle cx="13" cy="5.5" r="2.5" fill="currentColor" />
+              <path d="M4 16 C4 12 7 9 10 9 C13 9 15 11 15 14 L15 16 Z" fill="currentColor" opacity="0.85" />
+              <path d="M10 9 C11 7 13 6 13 8" stroke="currentColor" strokeWidth="1.2" fill="none" />
+              <ellipse cx="7" cy="15.5" rx="3" ry="1" fill="currentColor" opacity="0.4" />
+            </svg>
+          </div>
+          <div className="leading-none min-w-0">
+            <span className="font-extrabold text-base sm:text-lg tracking-tight text-gray-900 dark:text-white truncate block">
+              FlockVest<span className="text-green-600">AI</span>
+            </span>
+            <p className="text-[9px] tracking-widest uppercase text-amber-600 dark:text-amber-400 font-semibold leading-none mt-0.5 hidden sm:block">
+              Livestock Intelligence
+            </p>
+          </div>
         </Link>
 
         {/* Desktop nav */}
         {user && (
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1 flex-1 justify-center">
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
                   [
-                    'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+                    'flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150 whitespace-nowrap',
                     isActive
-                      ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white',
+                      ? 'bg-green-600 text-white shadow-sm'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-700 dark:hover:text-green-400',
                   ].join(' ')
                 }
               >
-                <Icon size={16} />
+                <Icon size={15} />
                 <span>{label}</span>
               </NavLink>
             ))}
@@ -93,66 +107,68 @@ export default function Navbar() {
         )}
 
         {/* Right side */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           {/* Dark mode toggle */}
           <button
             onClick={() => setDark(!dark)}
-            className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             title="Toggle dark mode"
           >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
           {user ? (
             <div className="relative" ref={dropRef}>
               <button
                 onClick={() => setDropOpen(!dropOpen)}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center text-white text-xs font-bold">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white text-xs font-bold shadow-sm">
                   {initials}
                 </div>
-                <span className="hidden sm:block text-sm font-medium text-gray-700 dark:text-gray-200 max-w-[120px] truncate">
+                <span className="hidden sm:block text-sm font-semibold text-gray-700 dark:text-gray-200 max-w-[120px] truncate">
                   {profile?.full_name || user.email}
                 </span>
-                <ChevronDown size={14} className="text-gray-400 hidden sm:block" />
+                <ChevronDown size={13} className={`text-gray-400 hidden sm:block transition-transform ${dropOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {dropOpen && (
-                <div className="absolute right-0 mt-1 w-52 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg py-1 z-50">
-                  <div className="px-4 py-2.5 border-b border-gray-100 dark:border-gray-700">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{profile?.full_name}</p>
-                    <p className="text-xs text-gray-400 truncate">{user.email}</p>
+                <div className="absolute right-0 mt-1.5 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 bg-green-50 dark:bg-green-900/20">
+                    <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{profile?.full_name}</p>
+                    <p className="text-xs text-green-600 dark:text-green-400 truncate">{user.email}</p>
                   </div>
                   <Link
                     to="/profile"
                     onClick={() => setDropOpen(false)}
                     className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
-                    <User size={15} /> My Profile
+                    <User size={15} className="text-green-600" /> My Profile
                   </Link>
                   <Link
                     to="/simulator"
                     onClick={() => setDropOpen(false)}
                     className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
-                    <Settings size={15} /> My Farm
+                    <Settings size={15} className="text-green-600" /> My Farm
                   </Link>
                   {isAdmin && (
                     <Link
                       to="/admin"
                       onClick={() => setDropOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-yellow-700 dark:text-yellow-400 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors"
                     >
                       <ShieldCheck size={15} /> Admin Dashboard
                     </Link>
                   )}
-                  <button
-                    onClick={handleSignOut}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                  >
-                    <LogOut size={15} /> Sign Out
-                  </button>
+                  <div className="border-t border-gray-100 dark:border-gray-700 mt-1 pt-1">
+                    <button
+                      onClick={handleSignOut}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    >
+                      <LogOut size={15} /> Sign Out
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -160,24 +176,24 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 px-3 py-2 rounded-xl hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="text-sm font-semibold bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors"
+                className="text-sm font-bold bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl transition-colors shadow-sm"
               >
-                Get Started
+                Get Started Free
               </Link>
             </div>
           )}
 
-          {/* Mobile menu toggle (only when logged in) */}
+          {/* Mobile menu toggle */}
           {user && (
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -187,7 +203,7 @@ export default function Navbar() {
 
       {/* Mobile nav drawer */}
       {user && mobileOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 space-y-1">
+        <div className="md:hidden border-t-2 border-green-100 dark:border-green-900/40 bg-white dark:bg-gray-900 px-4 py-3 space-y-1">
           {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -195,10 +211,10 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 [
-                  'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                  'flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors',
                   isActive
-                    ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
+                    ? 'bg-green-600 text-white'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-700 dark:hover:text-green-400',
                 ].join(' ')
               }
             >
